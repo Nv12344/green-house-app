@@ -160,7 +160,7 @@ const openLink = u => { try { u.includes("t.me") ? tg.openTelegramLink(u) : tg.o
 /* =================== App : catalogue + panier =================== */
 const cart = {}, $ = id => document.getElementById(id), cur = CONFIG.currency;
 $("cur").textContent = "Prix en " + cur;
-const card = p => `<div class="card"><div class="pic" ${p.image ? `style="background-image:url('${p.image}')"` : ""}></div><div class="t"><b>${p.title || p.name || "Produit sans nom"}</b><span>${p.price} ${cur}</span><div class="q" data-id="${p.id}"></div></div></div>`;
+const card = p => `<div class="card"><div class="pic" ${p.image ? `style="background-image:url('${p.image}')"` : ""}></div><div class="t"><b>${p.title || p.name || "Produit sans nom"}</b><span>${p.price} ${cur}</span><div class="variants" data-product-id="${p.id}">Chargement des formats...</div><div class="q" data-id="${p.id}"></div></div></div>`;
 $("rail").innerHTML = CONFIG.products.map(card).join("");
 $("grid").innerHTML = CONFIG.products.map(card).join("");
 $("links").innerHTML = CONFIG.links.map(l => `<a href="${l.url}" data-url="${l.url}">${l.label}<span>→</span></a>`).join("");

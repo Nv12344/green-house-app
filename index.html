@@ -387,6 +387,24 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("GREEN HOUSE : Supabase connecté !");
 </script>
+<script>
+async function chargerProduits() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .eq("active", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Erreur produits :", error);
+    return;
+  }
+
+  console.log("Produits GREEN HOUSE :", data);
+}
+
+chargerProduits();
+</script>
 </body>
 </html>
   

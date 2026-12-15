@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07100b">
+<title>GREEN HOUSE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#07100b;
+  color:#f3f7f3;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+
+/* INTRO */
+#intro{
+ position:fixed;inset:0;z-index:10;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:radial-gradient(ellipse at center,#183a25 0%,#09150e 48%,#030705 100%);
+ overflow:hidden;
+ transition:opacity 1s,visibility 1s;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.glow{
+ position:absolute;width:240px;height:240px;
+ border-radius:50%;background:#39b75d;
+ filter:blur(100px);opacity:.2;
+ animation:pulse 3s infinite alternate;
+}
+.logo{
+ position:relative;width:100px;height:100px;
+ border:1px solid #6eae7c;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:43px;color:#a5e8b1;
+ box-shadow:0 0 35px #43b76535;
+ animation:appear 1.4s ease both;
+}
+.intro-title{
+ margin-top:27px;font-size:32px;
+ letter-spacing:7px;font-weight:700;
+ animation:appear 1.8s ease both;
+}
+.intro-sub{
+ margin-top:13px;color:#8cb69a;
+ letter-spacing:4px;font-size:10px;
+ animation:appear 2.2s ease both;
+}
+.loading{
+ width:110px;height:2px;background:#263c2c;
+ margin-top:45px;overflow:hidden;
+}
+.loading span{
+ display:block;height:100%;width:0;
+ background:#81d797;animation:load 3.2s ease forwards;
+}
+@keyframes load{to{width:100%}}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+ from{transform:scale(.8);opacity:.12}
+ to{transform:scale(1.3);opacity:.3}
+}
+
+/* MAIN */
+#app{display:none;min-height:100vh;padding-bottom:95px}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:24px 21px;
+ border-bottom:1px solid #ffffff12;
+}
+.brand{font-size:19px;font-weight:800;letter-spacing:3px}
+.status{
+ font-size:10px;color:#a0d6ab;
+ border:1px solid #345e40;padding:7px 10px;
+ border-radius:30px;letter-spacing:1px;
+}
+.hero{padding:43px 23px 25px}
+.eyebrow{
+ color:#88c797;font-size:10px;
+ letter-spacing:4px;margin-bottom:17px;
+}
+h1{font-size:39px;line-height:1.15;letter-spacing:-1.5px}
+h1 span{color:#8ed39d}
+.lead{
+ color:#a0afa4;line-height:1.7;
+ font-size:14px;margin-top:17px;max-width:310px;
+}
+.visual{
+ margin:12px 20px 25px;height:205px;
+ border-radius:20px;overflow:hidden;
+ position:relative;
+ background:
+ radial-gradient(ellipse at 75% 30%,#477c4b55,transparent 55%),
+ linear-gradient(135deg,#263d2c,#0b1710 60%,#1c3222);
+ border:1px solid #6b9c7040;
+ display:flex;align-items:center;justify-content:center;
+}
+.visual:before,.visual:after{
+ content:"";position:absolute;width:180px;height:180px;
+ border:1px solid #a0d6ab25;border-radius:50%;
+}
+.visual:after{width:135px;height:135px}
+.visual-icon{font-size:68px;filter:drop-shadow(0 0 20px #7ce28b66)}
+.visual-label{
+ position:absolute;bottom:17px;left:19px;
+ font-size:10px;letter-spacing:3px;color:#c0d6c4;
+}
+.section{padding:20px}
+.section-title{font-size:21px;margin-bottom:15px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(145deg,#18291d,#0e1912);
+ border:1px solid #ffffff12;border-radius:16px;
+ padding:19px 15px;min-height:145px;
+ transition:.3s;
+}
+.card:active{transform:scale(.97)}
+.card .symbol{font-size:25px;margin-bottom:18px}
+.card h3{font-size:14px;margin-bottom:8px}
+.card p{font-size:11px;color:#9cae9f;line-height:1.5}
+.page{display:none;animation:appear .4s ease}
+.page.active{display:block}
+.info{
+ background:#14251a;border:1px solid #ffffff12;
+ padding:20px;border-radius:16px;
+ color:#bdcabe;font-size:13px;line-height:1.8;
+}
+.support-btn{
+ display:block;text-align:center;text-decoration:none;
+ margin-top:20px;background:#275d38;
+ padding:16px;border-radius:12px;
+ color:white;font-weight:600;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#0b140eF2;backdrop-filter:blur(20px);
+ border-top:1px solid #ffffff15;
+ display:flex;justify-content:space-around;
+ padding:13px 5px 22px;z-index:5;
+}
+nav button{
+ border:0;background:none;color:#829287;
+ font-size:10px;display:flex;
+ flex-direction:column;align-items:center;gap:6px;
+}
+nav button b{font-size:20px;font-weight:400}
+nav button.selected{color:#9ee1aa}
+.footer{text-align:center;color:#63776a;font-size:10px;padding:30px}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+ <div class="glow"></div>
+ <div class="logo">GH</div>
+ <div class="intro-title">GREEN HOUSE</div>
+ <div class="intro-sub">NATURE • QUALITY • EXPERIENCE</div>
+ <div class="loading"><span></span></div>
+</div>
+
+<div id="app">
+ <header class="top">
+  <div class="brand">GREEN HOUSE<span style="color:#85cf96">.</span></div>
+  <div class="status">● OFFICIAL</div>
+ </header>
+
+ <main>
+  <section id="home" class="page active">
+   <div class="hero">
+    <div class="eyebrow">WELCOME TO OUR WORLD</div>
+    <h1>Explore<br>our <span>world.</span></h1>
+    <p class="lead">
+     Bienvenue chez GREEN HOUSE.
+     Découvrez notre univers et notre engagement
+     pour une expérience de qualité.
+    </p>
+   </div>
+
+   <div class="visual">
+    <div class="visual-icon">🌿</div>
+    <div class="visual-label">GREEN HOUSE EXPERIENCE</div>
+   </div>
+
+   <div class="section">
+    <div class="section-title">Explorez GREEN HOUSE</div>
+    <div class="cards">
+     <div class="card" onclick="showPage('universe')">
+      <div class="symbol">🌱</div>
+      <h3>Notre univers</h3>
+      <p>Découvrez notre identité.</p>
+     </div>
+     <div class="card" onclick="showPage('information')">
+      <div class="symbol">✦</div>
+      <h3>Informations</h3>
+      <p>Nos engagements et informations.</p>
+     </div>
+     <div class="card" onclick="showPage('support')">
+      <div class="symbol">◈</div>
+      <h3>Support</h3>
+      <p>Une question ? Contactez-nous.</p>
+     </div>
+     <div class="card" onclick="showPage('universe')">
+      <div class="symbol">♧</div>
+      <h3>Notre philosophie</h3>
+      <p>Nature et qualité.</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="universe" class="page">
+   <div class="hero">
+    <div class="eyebrow">WHO WE ARE</div>
+    <h1>Notre<br><span>univers.</span></h1>
+    <p class="lead">GREEN HOUSE, une identité inspirée par la nature et un univers visuel unique.</p>
+   </div>
+   <div class="section">
+    <div class="info">
+     <h3 style="color:white;margin-bottom:12px">GREEN HOUSE</h3>
+     Notre philosophie repose sur la transparence,
+     la qualité des informations et le respect
+     des réglementations applicables.
+    </div>
+   </div>
+  </section>
+
+  <section id="information" class="page">
+   <div class="hero">
+    <div class="eyebrow">OUR COMMITMENT</div>
+    <h1>Qualité &<br><span>transparence.</span></h1>
+   </div>
+   <div class="section">
+    <div class="info">
+     Nous accordons une importance particulière
+     à la conformité réglementaire, à la transparence
+     et à l'information sur les produits légalement
+     commercialisables.
+    </div>
+   </div>
+  </section>
+
+  <section id="support" class="page">
+   <div class="hero">
+    <div class="eyebrow">WE ARE HERE</div>
+    <h1>Besoin<br><span>d'aide ?</span></h1>
+    <p class="lead">Notre équipe reste disponible pour répondre à vos questions.</p>
+   </div>
+   <div class="section">
+    <div class="info">
+     Pour toute question concernant notre univers
+     ou les informations présentées, contactez
+     notre support.
+    </div>
+    <a class="support-btn"
+       href="https://t.me/GreenHouseValais_bot">
+       CONTACTER LE SUPPORT ↗
+    </a>
+   </div>
+  </section>
+ </main>
+
+ <nav>
+  <button class="selected" onclick="showPage('home',this)">
+   <b>⌂</b>Accueil
+  </button>
+  <button onclick="showPage('universe',this)">
+   <b>◈</b>Univers
+  </button>
+  <button onclick="showPage('information',this)">
+   <b>✧</b>Infos
+  </button>
+  <button onclick="showPage('support',this)">
+   <b>♧</b>Support
+  </button>
+ </nav>
+ <div class="footer">GREEN HOUSE © 2026</div>
+</div>
+
+<script>
+setTimeout(()=>{
+ document.getElementById('intro').classList.add('hide');
+ document.getElementById('app').style.display='block';
+},3500);
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(button) button.classList.add('selected');
+ else{
+  const match=[...document.querySelectorAll('nav button')]
+   .find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+  if(match)match.classList.add('selected');
+ }
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

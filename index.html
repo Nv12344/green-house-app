@@ -400,7 +400,19 @@ async function chargerProduits() {
     return;
   }
 
-  console.log("Produits GREEN HOUSE :", data);
+  CONFIG.products = data.map(p => ({
+    id: p.id,
+    name: p.name,
+    price: Number(p.price),
+    image: p.image_url || ""
+  }));
+
+  $("rail").innerHTML = CONFIG.products.map(card).join("");
+  $("grid").innerHTML = CONFIG.products.map(card).join("");
+
+  refresh();
+
+  console.log("Produits GREEN HOUSE affichés :", data);
 }
 
 chargerProduits();

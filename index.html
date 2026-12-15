@@ -415,7 +415,53 @@ async function chargerProduits() {
 
   console.log("Produits GREEN HOUSE affichés :", data);
 }
+async function chargerVariantes() {
+  const { data, error } = await supabaseClient
+    .from("product_variants")
+    .select("*")
+    .eq("active", true);
 
+  if (error) {
+    console.error("Erreur variantes :", error);
+    return;
+  }
+
+  document.querySelectorAll(".variants").forEach(zone => {
+    const productId = zone.dataset.productId;
+
+    const variantes = data.filter(v =>
+      String(v.product_id) === String(productId)
+    );
+
+    if (!variantes.length) {
+      zone.innerHTML = "";
+      return;
+    }
+
+    zone.innerHTML = variantes.map(v => `
+      <button type="button" class="variant-btn" data-price="${v.price}">
+        ${v.format} — ${v.price} CHF
+      </button>
+    `).join("");
+
+    zone.querySelectorAll(".variant-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".card");
+        const price = Number(btn.dataset.price);
+
+        card.querySelector(".t > span").textContent = price + " CHF";
+
+        card.querySelectorAll(".variant-btn").forEach(b => {
+          b.classList.remove("selected");
+        });
+
+        btn.classList.add("selected");
+      });
+    });
+  });
+
+  console.log("Variantes GREEN HOUSE chargées :", data);
+}
 chargerProduits().then(() => chargerVariantes());
 </script>
 </body>

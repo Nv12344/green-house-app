@@ -17,54 +17,299 @@ body{
 }
 button{font:inherit;cursor:pointer}
 
-/* INTRO */
+/* CINEMATIC INTRO */
+
 #intro{
- position:fixed;inset:0;z-index:10;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- background:radial-gradient(ellipse at center,#183a25 0%,#09150e 48%,#030705 100%);
+
+ position:fixed;
+
+ inset:0;
+
+ z-index:10;
+
  overflow:hidden;
- transition:opacity 1s,visibility 1s;
+
+ display:flex;
+
+ align-items:center;
+
+ justify-content:center;
+
+ flex-direction:column;
+
+ background:#020805;
+
+ transition:opacity 1.4s,visibility 1.4s;
+
 }
+
 #intro.hide{opacity:0;visibility:hidden}
-.glow{
- position:absolute;width:240px;height:240px;
- border-radius:50%;background:#39b75d;
- filter:blur(100px);opacity:.2;
- animation:pulse 3s infinite alternate;
+
+.scene{
+
+ position:absolute;
+
+ inset:0;
+
+ overflow:hidden;
+
+ background:linear-gradient(#071b20 0%,#102b25 48%,#020805 100%);
+
+ animation:camera 8s ease-in-out forwards;
+
 }
-.logo{
- position:relative;width:100px;height:100px;
- border:1px solid #6eae7c;border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- font-size:43px;color:#a5e8b1;
- box-shadow:0 0 35px #43b76535;
- animation:appear 1.4s ease both;
+
+.sky{
+
+ position:absolute;
+
+ inset:0;
+
+ background:
+
+ radial-gradient(ellipse at 50% 30%,#70c58a38,transparent 45%),
+
+ radial-gradient(ellipse at 80% 15%,#3c8c8050,transparent 35%);
+
 }
+
+.stars{
+
+ position:absolute;
+
+ inset:0;
+
+ background-image:
+
+ radial-gradient(#d7f8dc 1px,transparent 1px),
+
+ radial-gradient(#a5d9b5 1px,transparent 1px);
+
+ background-size:73px 83px,119px 101px;
+
+ opacity:.35;
+
+ animation:twinkle 3s infinite alternate;
+
+}
+
+.aurora{
+
+ position:absolute;
+
+ width:140%;
+
+ height:45%;
+
+ top:5%;
+
+ left:-20%;
+
+ background:linear-gradient(110deg,transparent,#3dbe7750,#77d9a033,transparent);
+
+ filter:blur(38px);
+
+ transform:rotate(-12deg);
+
+ animation:auroraMove 7s ease-in-out infinite alternate;
+
+}
+
+.mountains{
+
+ position:absolute;
+
+ width:100%;
+
+ bottom:23%;
+
+ height:48%;
+
+}
+
+.mountains svg{width:100%;height:100%;overflow:visible}
+
+.forest{
+
+ position:absolute;
+
+ bottom:0;
+
+ width:100%;
+
+ height:42%;
+
+ background:
+
+ radial-gradient(ellipse at 20% 100%,#142c20 0 20%,transparent 21%),
+
+ radial-gradient(ellipse at 75% 100%,#183423 0 25%,transparent 26%),
+
+ linear-gradient(transparent,#07140c 75%);
+
+}
+
+.house{
+
+ position:absolute;
+
+ bottom:22%;
+
+ left:50%;
+
+ transform:translateX(-50%);
+
+ width:105px;
+
+ height:83px;
+
+ background:linear-gradient(135deg,#172c1c,#07100a);
+
+ clip-path:polygon(50% 0,100% 40%,91% 40%,91% 100%,9% 100%,9% 40%,0 40%);
+
+ filter:drop-shadow(0 0 18px #8be9a0);
+
+}
+
+.house:after{
+
+ content:"";
+
+ position:absolute;
+
+ width:14px;height:25px;
+
+ left:45px;bottom:0;
+
+ background:#b5efaa;
+
+ box-shadow:0 0 25px #a5ef9d;
+
+}
+
+.intro-content{
+
+ position:relative;
+
+ z-index:2;
+
+ display:flex;
+
+ flex-direction:column;
+
+ align-items:center;
+
+ text-align:center;
+
+ margin-top:70px;
+
+ animation:brandReveal 2s 1s both;
+
+}
+
+.emblem{
+
+ width:82px;height:82px;
+
+ border:1px solid #a2e6ae;
+
+ border-radius:50%;
+
+ display:grid;
+
+ place-items:center;
+
+ color:#c3f4ca;
+
+ font-size:29px;
+
+ letter-spacing:2px;
+
+ box-shadow:0 0 30px #65d88155,inset 0 0 20px #65d88122;
+
+ backdrop-filter:blur(8px);
+
+}
+
 .intro-title{
- margin-top:27px;font-size:32px;
- letter-spacing:7px;font-weight:700;
- animation:appear 1.8s ease both;
+
+ margin-top:24px;
+
+ color:#edfff0;
+
+ font-size:29px;
+
+ font-weight:700;
+
+ letter-spacing:6px;
+
+ text-shadow:0 0 25px #76e99a88;
+
 }
+
 .intro-sub{
- margin-top:13px;color:#8cb69a;
- letter-spacing:4px;font-size:10px;
- animation:appear 2.2s ease both;
+
+ margin-top:13px;
+
+ font-size:9px;
+
+ letter-spacing:4px;
+
+ color:#b2d8ba;
+
 }
-.loading{
- width:110px;height:2px;background:#263c2c;
- margin-top:45px;overflow:hidden;
+
+.intro-line{
+
+ margin-top:25px;
+
+ width:100px;height:1px;
+
+ background:linear-gradient(90deg,transparent,#a7e9b2,transparent);
+
 }
-.loading span{
- display:block;height:100%;width:0;
- background:#81d797;animation:load 3.2s ease forwards;
+
+.intro-caption{
+
+ margin-top:16px;
+
+ color:#c5dfca;
+
+ font-size:9px;
+
+ letter-spacing:3px;
+
 }
-@keyframes load{to{width:100%}}
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
+
+@keyframes camera{
+
+ 0%{transform:scale(1.15)}
+
+ 100%{transform:scale(1.65)}
+
 }
-@keyframes pulse{
+
+@keyframes auroraMove{
+
+ from{transform:translateX(-8%) rotate(-12deg);opacity:.35}
+
+ to{transform:translateX(10%) rotate(8deg);opacity:.8}
+
+}
+
+@keyframes twinkle{
+
+ from{opacity:.15}
+
+ to{opacity:.5}
+
+}
+
+@keyframes brandReveal{
+
+ from{opacity:0;transform:translateY(25px);filter:blur(8px)}
+
+ to{opacity:1;transform:translateY(0);filter:blur
  from{transform:scale(.8);opacity:.12}
  to{transform:scale(1.3);opacity:.3}
 }

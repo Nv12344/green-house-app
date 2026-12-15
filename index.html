@@ -401,11 +401,12 @@ async function chargerProduits() {
   }
 
   CONFIG.products = data.map(p => ({
-    id: p.id,
-    title: p.name,
-    price: Number(p.price),
-    image: p.image_url || ""
-  }));
+  id: p.id,
+  name: p.name || p.title || p.nom || "Produit test",
+  title: p.name || p.title || p.nom || "Produit test",
+  price: Number(p.price),
+  image: p.image_url || ""
+}));
 
   $("rail").innerHTML = CONFIG.products.map(card).join("");
   $("grid").innerHTML = CONFIG.products.map(card).join("");

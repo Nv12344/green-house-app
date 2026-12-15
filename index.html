@@ -402,7 +402,7 @@ async function chargerProduits() {
 
   CONFIG.products = data.map(p => ({
     id: p.id,
-    name: p.name,
+    title: p.name,
     price: Number(p.price),
     image: p.image_url || ""
   }));
